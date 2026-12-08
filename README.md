@@ -23,7 +23,7 @@ pip install -r requirements.txt
 - [x] Part A — Look at the big picture (`notebooks/01_business_framing.ipynb`)
 - [x] Part B — Get the data and create a test set (`notebooks/02_data_and_test_split.ipynb`)
 - [x] Part C — Explore and visualise (`notebooks/03_exploration.ipynb`)
-- [ ] Part D — Prepare the data
+- [x] Part D — Prepare the data (`notebooks/04_data_preparation.ipynb`)
 - [ ] Part E — Select, train and fine-tune
 - [ ] Part F — Analyse errors and evaluate on the test set
 - [ ] Part G — Launch, monitor and maintain
