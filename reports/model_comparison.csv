@@ -1,0 +1,6 @@
+model,train_rmse_log_mean,train_rmse_log_std,train_mae_baht_mean,train_mae_baht_std,test_rmse_log_mean,test_rmse_log_std,test_mae_baht_mean,test_mae_baht_std,fit_seconds
+baseline_median,0.7,0.007,1789.931,91.439,0.721,0.035,1823.951,370.078,2.584
+ridge,0.504,0.007,1465.683,82.277,0.562,0.067,1936.16,640.849,32.257
+linear_svr,0.525,0.008,90309.147,95307.671,0.571,0.061,156845.818,310306.24,210.598
+random_forest,0.145,0.001,659.898,60.89,0.504,0.029,1384.656,350.622,349.497
+hist_gboost,0.339,0.003,1117.18,83.551,0.492,0.025,1384.523,340.423,97.22

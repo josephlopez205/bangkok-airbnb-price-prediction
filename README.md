@@ -9,6 +9,15 @@ using the Inside Airbnb Bangkok snapshot of 2026-09-22. See [PLAN.md](PLAN.md) f
 pip install -r requirements.txt
 ```
 
+## Serving the model
+
+From the project root (requires `models/` from notebooks 05 and 07):
+
+```
+python -m src.serve --predict examples/new_listing.json   # price one file, no server
+python -m src.serve --port 8000                           # GET /health, POST /predict
+```
+
 ## Structure
 
 - `notebooks/` — one notebook per part of the brief, run top to bottom in order.
@@ -24,7 +33,7 @@ pip install -r requirements.txt
 - [x] Part B — Get the data and create a test set (`notebooks/02_data_and_test_split.ipynb`)
 - [x] Part C — Explore and visualise (`notebooks/03_exploration.ipynb`)
 - [x] Part D — Prepare the data (`notebooks/04_data_preparation.ipynb`)
-- [ ] Part E — Select, train and fine-tune
-- [ ] Part F — Analyse errors and evaluate on the test set
-- [ ] Part G — Launch, monitor and maintain
+- [x] Part E — Select, train and fine-tune (`notebooks/05_modeling.ipynb`)
+- [x] Part F — Analyse errors and evaluate on the test set (`notebooks/06_evaluation.ipynb`)
+- [x] Part G — Launch, monitor and maintain (`notebooks/07_deployment.ipynb`, `src/serve.py`, `reports/model_card.md`, `reports/monitoring_plan.md`)
 - [ ] Bonus — Neural network

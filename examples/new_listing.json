@@ -1,0 +1,18 @@
+{
+  "latitude": 13.7246,
+  "longitude": 100.5650,
+  "neighbourhood_cleansed": "Khlong Toei",
+  "room_type": "Entire home/apt",
+  "property_type": "Entire condo",
+  "accommodates": 2,
+  "bedrooms": 1,
+  "beds": 1,
+  "bathrooms_text": "1 bath",
+  "minimum_nights": 2,
+  "maximum_nights": 365,
+  "amenities": ["Wifi", "Air conditioning", "Pool", "Gym", "Kitchen", "Washer", "Elevator"],
+  "description": "One-bedroom condo, 5 minutes' walk to BTS Asok, rooftop pool and gym.",
+  "host_is_superhost": false,
+  "host_identity_verified": true,
+  "host_has_profile_pic": true
+}

@@ -92,7 +92,7 @@ def build_preprocessing_pipeline(
         ("geo", geo_pipe, GEO_COLS),
         ("text", text_pipe, TEXT_COL),
         ("amenities", amenities_pipe, AMENITIES_COL),
-    ], remainder="drop", verbose_feature_names_out=True)
+    ], remainder="drop", verbose_feature_names_out=True, sparse_threshold=0)
 
     return Pipeline([
         ("engineer", EngineerFeatures(stations)),

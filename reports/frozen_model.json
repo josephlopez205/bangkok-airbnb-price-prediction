@@ -1,0 +1,5 @@
+{
+  "model": "hist_gboost_tuned",
+  "file": "candidate_model.joblib",
+  "sha256": "e79b3e33e9259097027947ef725c9bac559e8c07c23b3f952d641d201659c27a"
+}
