@@ -3,7 +3,7 @@ import { api, ApiError, type Decision, type DecisionSummary, type Metadata } fro
 import { AdjustmentHistogram, AdjustmentTimeline } from "../components/AdjustmentChart";
 import { ShowMore } from "../components/Disclosure";
 import KpiTile from "../components/KpiTile";
-import { SkeletonRows } from "../components/Skeleton";
+import Skeleton, { SkeletonRows } from "../components/Skeleton";
 import { baht, pct, shortDate, signedPct } from "../format";
 
 export default function PilotLog({ meta }: { meta: Metadata }) {
@@ -15,8 +15,8 @@ export default function PilotLog({ meta }: { meta: Metadata }) {
     api.decisions().then(setData).catch((e: ApiError) => setError(e.errors.join(" ")));
   }, []);
 
-  if (error) return <div className="callout callout-error">{error}</div>;
-  if (!data) return <div className="page"><div className="card"><SkeletonRows rows={6} /></div></div>;
+  if (error) return <div className="page"><PageHead /><div className="callout callout-error">{error}</div></div>;
+  if (!data) return <LoadingLog />;
 
   const { summary: s, decisions } = data;
   const t = s.thresholds;
@@ -27,16 +27,7 @@ export default function PilotLog({ meta }: { meta: Metadata }) {
 
   return (
     <div className="page">
-      <div className="page-head">
-        <div>
-          <span className="page-kicker">Pilot</span>
-          <h1>Pilot log</h1>
-          <p className="muted">
-            Every price an analyst records. How often, and how far, analysts override the suggestion is the
-            evidence for whether the model is ready to roll out.
-          </p>
-        </div>
-      </div>
+      <PageHead />
 
       <div className="kpi-grid">
         <KpiTile label="Listings priced" value={null} count={{ to: s.count, format: (n) => Math.round(n).toLocaleString() }}
@@ -126,6 +117,46 @@ export default function PilotLog({ meta }: { meta: Metadata }) {
         </div>
         </>
       )}
+    </div>
+  );
+}
+
+function PageHead() {
+  return (
+    <div className="page-head">
+      <div>
+        <span className="page-kicker">Pilot</span>
+        <h1>Pilot log</h1>
+        <p className="muted">
+          Every price an analyst records. How often, and how far, analysts override the suggestion is the
+          evidence for whether the model is ready to roll out.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// Same layout as the loaded page (heading, four KPI tiles, two chart cards, the table), so nothing
+// jumps or resizes when the decisions arrive.
+function LoadingLog() {
+  return (
+    <div className="page" aria-busy="true" aria-label="Loading the pilot log">
+      <PageHead />
+      <div className="kpi-grid">
+        {[0, 1, 2, 3].map((i) => (
+          <div className="kpi kpi-loading" key={i}>
+            <Skeleton width="55%" height={13} style={{ margin: "2px 0" }} />
+            <Skeleton width="40%" height={34} style={{ margin: "9px 0 10px" }} />
+            <Skeleton width="85%" height={11} style={{ margin: "2px 0 6px" }} />
+            <Skeleton width="50%" height={11} />
+          </div>
+        ))}
+      </div>
+      <div className="chart-grid">
+        <div className="card"><Skeleton width="40%" height={16} /><Skeleton height={227} style={{ marginTop: 22 }} /></div>
+        <div className="card"><Skeleton width="55%" height={16} /><Skeleton height={227} style={{ marginTop: 22 }} /></div>
+      </div>
+      <div className="card"><Skeleton width="30%" height={16} style={{ marginBottom: 22 }} /><SkeletonRows rows={5} /></div>
     </div>
   );
 }

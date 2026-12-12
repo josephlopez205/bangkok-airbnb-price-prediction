@@ -328,8 +328,8 @@
 .mock-track .up { left: 50%; background: var(--n-teal); box-shadow: 0 0 10px var(--n-teal); transform-origin: left; }
 .mock-track .down { right: 50%; background: var(--n-pink); box-shadow: 0 0 10px var(--n-pink); transform-origin: right; }
 .mock-market { background: radial-gradient(circle at 50% 50%, var(--n-surface-2), var(--n-bg) 75%); }
-.mock-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 10px currentColor; animation: twinkle 2.4s ease-in-out infinite; }
-@keyframes twinkle { 50% { opacity: 0.35; transform: scale(0.7); } }
+.mock-dot { position: absolute; width: 6px; height: 6px; border-radius: 50%; box-shadow: 0 0 10px currentColor; animation: mock-twinkle 2.4s ease-in-out infinite; }
+@keyframes mock-twinkle { 50% { opacity: 0.35; transform: scale(0.7); } }
 .mock-card { position: absolute; right: 20px; top: 20px; padding: 10px 14px; border-radius: 12px; background: rgb(var(--n-bg2-rgb) / 0.92); border: 1px solid var(--n-line-strong); font-family: var(--n-display); font-size: 26px; font-weight: 700; color: var(--n-orange); animation: panel-in 0.5s 0.4s both; }
 .mock-card small { display: block; font-family: var(--n-body); font-size: 12px; font-weight: 500; color: var(--n-muted); }
 .mock-history { display: grid; gap: 12px; }
