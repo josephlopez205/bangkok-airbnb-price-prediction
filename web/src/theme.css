@@ -1,0 +1,92 @@
+/* Talat design tokens: "Floating market". Dusk on the river: indigo sky, khlong water, lantern light,
+   terracotta sunset. The --n-* names are shared by the landing page and the tool. */
+:root {
+  /* ground */
+  --n-bg: #14112f;
+  --n-bg-2: #1b1740;
+  --n-deep: #0e0b24;
+  --n-surface: #211c4b;
+  --n-surface-2: #29235a;
+  --n-surface-3: #332c68;
+  --n-line: #3a3172;
+  --n-line-strong: #51478f;
+
+  /* text */
+  --n-text: #f3e9dc;
+  --n-muted: #cbc0da;
+  --n-dim: #a99dc2;
+  --n-placeholder: #8e82ab;
+  --n-on-light: #1b1740;
+
+  /* accents (names kept from the neon era so existing rules follow) */
+  --n-mango: #f4b54a;   /* lantern */
+  --n-pink: #e9774a;    /* terracotta */
+  --n-teal: #35c2b9;    /* khlong, lifted for contrast on dusk */
+  --n-river: #138a8a;
+  --n-orange: #e9774a;
+  --n-blue: #8fa4ff;
+  --n-green: #9fd67a;
+  --n-rose: #e2557a;
+  --n-mango-soft: #ffe0a8;
+  --n-pink-soft: #f7b49a;
+  --n-teal-soft: #a8ece6;
+  --n-blue-soft: #d3dcff;
+
+  /* the same accents as RGB triplets, for rgb(var(--x-rgb) / alpha) */
+  --n-mango-rgb: 244 181 74;
+  --n-pink-rgb: 233 119 74;
+  --n-teal-rgb: 53 194 185;
+  --n-blue-rgb: 143 164 255;
+  --n-bg-rgb: 20 17 47;
+  --n-bg2-rgb: 27 23 64;
+  --n-deep-rgb: 14 11 36;
+  --n-surface-rgb: 33 28 75;
+  --n-line-rgb: 58 49 114;
+
+  /* sky */
+  --n-sky-top: #231c57;
+  --n-sky-mid: #5b2f63;
+  --n-sky-low: #d9653b;
+
+  /* type */
+  --n-display: "Trirong", "Anuphan", Georgia, serif;
+  --n-body: "Anuphan", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --n-mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, monospace;
+
+  /* shape and light */
+  --n-radius: 18px;
+  --n-radius-sm: 12px;
+  --n-glow-teal: 0 0 0 3px rgb(var(--n-teal-rgb) / 0.18), 0 0 20px -6px rgb(var(--n-teal-rgb) / 0.55);
+  --n-glow-mango: 0 0 0 1px rgb(var(--n-mango-rgb) / 0.35), 0 10px 32px -10px rgb(var(--n-mango-rgb) / 0.6);
+  --n-shadow: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 24px 50px -30px rgb(0 0 0 / 0.85);
+  --n-float: cubic-bezier(0.22, 1, 0.36, 1); /* ease-out-quint: things settle on the water, no overshoot */
+
+  color-scheme: dark;
+  font-family: var(--n-body);
+  color: var(--n-text);
+  background: var(--n-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+body { margin: 0; background: var(--n-bg); }
+::selection { background: rgb(var(--n-mango-rgb) / 0.35); color: #fff; }
+
+/* ---------- motion kit: the river ---------- */
+@keyframes bob { 0%, 100% { transform: translateY(0) rotate(-1.2deg); } 50% { transform: translateY(-7px) rotate(1.2deg); } }
+@keyframes bob-soft { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes flow { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes lantern { 0%, 100% { opacity: 0.78; filter: brightness(0.95); } 50% { opacity: 1; filter: brightness(1.15); } }
+@keyframes wake-draw { from { stroke-dashoffset: var(--len, 600); } to { stroke-dashoffset: 0; } }
+@keyframes ripple { 0% { transform: translate(-50%, -50%) scale(0.2); opacity: 0.7; } 100% { transform: translate(-50%, -50%) scale(1); opacity: 0; } }
+@keyframes rise-lantern { 0% { transform: translateY(0) scale(0.9); opacity: 0; } 12% { opacity: 1; } 100% { transform: translateY(-120vh) scale(1.05); opacity: 0; } }
+@keyframes float-in { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+@keyframes land { 0% { opacity: 0; transform: translateY(-40px) rotate(-3deg); } 60% { opacity: 1; transform: translateY(6px) rotate(1deg); } 100% { transform: none; } }
+@keyframes twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+
+.is-bobbing { animation: bob 4.6s ease-in-out infinite; }
+.is-bobbing-soft { animation: bob-soft 5s ease-in-out infinite; }
+.is-lantern { animation: lantern 2.8s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+}

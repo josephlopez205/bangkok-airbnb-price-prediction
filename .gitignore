@@ -6,3 +6,6 @@ models/*.joblib
 __pycache__/
 *.pyc
 .venv/
+web/node_modules/
+web/dist/
+logs/

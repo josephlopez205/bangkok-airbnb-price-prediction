@@ -1,0 +1,14 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-12-12T07:02:31.533Z",
+        "reason": "Agent decision: Inter is the project's existing body font (pre-existing @fontsource/inter dependency in web/package.json, used by the original Rate Desk app); personality comes from the Big Shoulders Display headline face. Flagged lines are small-label fallbacks paired with it."
+      }
+    ]
+  }
+}
