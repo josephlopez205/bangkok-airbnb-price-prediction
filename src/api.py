@@ -3,6 +3,7 @@
 import csv
 import json
 import math
+import os
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -15,7 +16,8 @@ from src.inference import LAT_RANGE, LON_RANGE, PricePredictor
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 REPORTS_DIR = PROJECT_ROOT / "reports"
-DECISIONS_PATH = PROJECT_ROOT / "logs" / "decisions.csv"
+# Overridable so a container can log somewhere writable (the Docker image uses /tmp).
+DECISIONS_PATH = Path(os.environ.get("TALAT_DECISIONS_PATH") or PROJECT_ROOT / "logs" / "decisions.csv")
 
 # The deployment bar fixed in Part A (notebooks/01_business_framing.ipynb).
 DEPLOY_MAE_BAHT = 250

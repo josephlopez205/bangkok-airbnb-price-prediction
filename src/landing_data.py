@@ -18,7 +18,6 @@ import numpy as np
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-TRAIN = ROOT / "data" / "processed" / "train.parquet"
 STATIONS = ROOT / "data" / "external" / "bts_mrt_stations.csv"
 OUT = ROOT / "web" / "public" / "landing" / "city.json"
 # District polygons published by Inside Airbnb alongside the same snapshot (CC BY 4.0).
@@ -136,7 +135,9 @@ def build_boundaries(districts: list[str]) -> list[list[list[list[float]]]]:
 
 
 def main() -> None:
-    df = pd.read_parquet(TRAIN, columns=["latitude", "longitude", "price", "room_type",
+    from src.comparables import listings_path
+
+    df = pd.read_parquet(listings_path(), columns=["latitude", "longitude", "price", "room_type",
                                           "neighbourhood_cleansed"])
     df = df.dropna(subset=["latitude", "longitude", "price", "room_type", "neighbourhood_cleansed"])
 

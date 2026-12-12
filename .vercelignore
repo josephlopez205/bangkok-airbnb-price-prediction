@@ -1,0 +1,12 @@
+# Files `vercel deploy` does not upload (the Docker image never uses them).
+.git
+.venv
+**/__pycache__
+.ipynb_checkpoints
+notebooks/
+logs/
+data/raw/
+data/interim/
+data/processed/
+web/node_modules/
+web/dist/

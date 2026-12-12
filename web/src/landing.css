@@ -189,6 +189,9 @@
 .n-footer-inner { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
 .n-footer p { margin: 8px 0 0; }
 .n-attrib { max-width: 520px; }
+.n-github { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--n-line);
+  color: var(--n-muted) !important; text-decoration: none; transition: color 0.2s, border-color 0.2s; }
+.n-github:hover { color: var(--n-text) !important; border-color: var(--n-mango); }
 .n-attrib a { color: var(--n-muted); }
 
 /* ---------- login ---------- */

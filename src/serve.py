@@ -15,6 +15,7 @@ Command line, without a server:
 import argparse
 import json
 import mimetypes
+import os
 import sys
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
@@ -137,8 +138,9 @@ def make_handler(predictor: PricePredictor, api=None):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--host", default="127.0.0.1")
-    parser.add_argument("--port", type=int, default=8000)
+    # HOST and PORT env vars let a container (Docker, Vercel) set these without arguments.
+    parser.add_argument("--host", default=os.environ.get("HOST", "127.0.0.1"))
+    parser.add_argument("--port", type=int, default=int(os.environ.get("PORT", "8000")))
     parser.add_argument("--predict", metavar="JSON_FILE",
                         help="price the listing(s) in this file and exit, without a server")
     args = parser.parse_args(argv)
@@ -154,7 +156,12 @@ def main(argv=None):
 
     mimetypes.add_type("application/javascript", ".js")  # Windows registry can map .js wrongly
     server = ThreadingHTTPServer((args.host, args.port), make_handler(predictor, RateDeskApi(predictor)))
-    print(f"Talat serving {predictor.model_name} on http://{args.host}:{args.port} (Ctrl+C to stop)")
+    if args.host == "0.0.0.0":  # in a container: the address to open depends on the -p mapping
+        print(f"Talat serving {predictor.model_name} on port {args.port} inside the container. "
+              f"Open the host port you mapped, e.g. http://127.0.0.1:8000 for -p 8000:{args.port} "
+              "(Ctrl+C to stop)")
+    else:
+        print(f"Talat serving {predictor.model_name} on http://{args.host}:{args.port} (Ctrl+C to stop)")
     try:
         server.serve_forever()
     except KeyboardInterrupt:

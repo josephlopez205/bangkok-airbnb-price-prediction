@@ -70,6 +70,31 @@ stored in `data/external/bangkok_neighbourhoods.geojson` and downloaded automati
 For front-end development, run `python -m src.serve` and, in `web/`, `npm run dev`
 (http://localhost:5173, which proxies `/api` to the Python server).
 
+## Deploying (Docker, Vercel)
+
+One `Dockerfile` builds the website and serves it with the pricing model from a single container.
+
+```
+py -m src.serving_data        # refresh data/serving/listings.parquet after retraining
+docker build -t talat .
+docker run --rm -p 8000:80 talat    # then open http://127.0.0.1:8000
+```
+
+The image doesn't need the full training file. `src.serving_data` writes the 11 columns the
+server uses (no host data) to `data/serving/listings.parquet`, which is committed along with
+the model files in `models/`.
+
+**Vercel** (Container runtime, beta on all plans): `vercel.json` selects the container preset,
+so connecting the GitHub repo to a Vercel project, or running `vercel deploy`, builds the
+`Dockerfile` and serves it at one URL. The server listens on `PORT` (default 80).
+
+Limits to know on Vercel:
+- Instances are stateless and scale down after 5 minutes without traffic. Pilot decisions are
+  written to `/tmp/talat/decisions.csv` inside the instance and are lost when it stops; a
+  database is needed to keep them.
+- The first request after a scale-down starts a new instance and loads the model, so it is slower.
+- The login is a demo with no server-side check, so anyone with the link can use the tool.
+
 ## Structure
 
 - `notebooks/` — one notebook per part of the brief, run top to bottom in order.

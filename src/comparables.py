@@ -14,13 +14,22 @@ from src.features import EARTH_RADIUS_KM, _parse_amenities
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TRAIN_PATH = PROJECT_ROOT / "data" / "processed" / "train.parquet"
+# Slim copy of the columns below, written by `py -m src.serving_data`; used where the full
+# training file is absent (the deployed Docker image).
+SERVING_PATH = PROJECT_ROOT / "data" / "serving" / "listings.parquet"
 
 COLUMNS = ["id", "name", "latitude", "longitude", "neighbourhood_cleansed", "room_type",
            "property_type", "accommodates", "bedrooms", "price", "amenities"]
 
 
+def listings_path() -> Path:
+    """The full training split when it is present, otherwise the slim serving copy."""
+    return TRAIN_PATH if TRAIN_PATH.exists() else SERVING_PATH
+
+
 class ListingIndex:
-    def __init__(self, path: Path = TRAIN_PATH):
+    def __init__(self, path: Path | None = None):
+        path = path or listings_path()
         df = pd.read_parquet(path, columns=COLUMNS)
         self.df = df.drop(columns="amenities").reset_index(drop=True)
         self._lat = np.radians(self.df["latitude"].to_numpy())
