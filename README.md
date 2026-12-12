@@ -40,8 +40,9 @@ npm run build          # writes web/dist, which python -m src.serve then serves
 ```
 
 The site has three routes: `/` is the Talat landing page, `/login` is a demo sign-in, and
-`/app` is the tool itself. The sign-in is **front-end only**: any email and password create a
-session in the browser's localStorage, and the API does not check it. Real authentication needs
+`/app` is the tool itself. The sign-in is **front-end only**: everyone uses the shared demo account
+(`demo@talat.example`, filled in and locked on the login page, so nobody enters a real email).
+The session lives in the browser's localStorage, and the API does not check it. Real authentication needs
 server support before the tool is exposed beyond the pilot.
 
 Inside `/app`, the sidebar has five tabs:

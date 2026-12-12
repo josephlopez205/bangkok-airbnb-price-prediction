@@ -212,6 +212,8 @@
 .n-login-card input:hover { border-color: var(--n-line-strong); }
 .n-login-card input:focus { outline: none; border-color: var(--n-teal); box-shadow: 0 0 0 3px rgb(var(--n-teal-rgb) / 0.18), 0 0 18px -4px rgb(var(--n-teal-rgb) / 0.5); }
 .n-login-card input[aria-invalid="true"] { border-color: var(--n-pink); }
+.n-login-card input[readonly] { background: var(--n-bg-2); color: var(--n-muted); border-style: dashed; cursor: default; }
+.n-login-card input[readonly]:hover { border-color: var(--n-line); }
 .n-error { margin: -6px 0 16px; padding: 10px 12px; border-radius: 10px; background: rgb(var(--n-pink-rgb) / 0.1); border: 1px solid rgb(var(--n-pink-rgb) / 0.4); color: var(--n-pink-soft); font-size: 14px; }
 .n-login-card .n-btn { margin-top: 6px; }
 .n-demo-note { display: flex; gap: 10px; align-items: flex-start; margin: 22px 0 0; padding: 12px 14px; border-radius: 12px; border: 1px dashed var(--n-line); font-size: 13px; color: var(--n-muted); }
